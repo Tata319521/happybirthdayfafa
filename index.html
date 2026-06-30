@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生日答案之书</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="intro" class="screen intro active" aria-label="生日祝福页面">
+      <div class="intro__mark">✦</div>
+      <p class="intro__kicker">THE GREEN ORACLE</p>
+      <h1>FaFa Happy Birthday</h1>
+      <p class="intro__subtitle">愿新的一岁，黑夜也偏爱你。</p>
+      <button id="enterBtn" class="btn btn-primary">接受命运的邀请</button>
+      <p class="intro__tiny">点击进入答案之书</p>
+    </section>
+
+    <section id="oracle" class="screen oracle" aria-label="答案之书页面">
+      <header class="topbar">
+        <div>
+          <p class="kicker">BOOK OF 72 ANSWERS</p>
+          <h2>答案之书</h2>
+        </div>
+        <button id="cameraBtn" class="btn btn-ghost">启动摄像头手势</button>
+      </header>
+
+      <section class="gesture-strip" aria-label="手势提示">
+        <div class="gesture-card">
+          <span>01</span>
+          <strong>左 → 右扫手</strong>
+          <em>摊开答案牌</em>
+        </div>
+        <div class="gesture-card">
+          <span>02</span>
+          <strong>拇指食指捏合</strong>
+          <em>抽取一张牌</em>
+        </div>
+        <div class="gesture-card">
+          <span>03</span>
+          <strong>点 × 归还</strong>
+          <em>冷却中</em>
+        </div>
+      </section>
+
+      <section class="stage" aria-live="polite">
+        <div class="camera-pill" id="cameraStatus">手势未启动，也可以用按钮试玩</div>
+        <div class="camera-view hidden" id="cameraView">
+          <video id="inputVideo" playsinline muted></video>
+          <canvas id="handCanvas"></canvas>
+        </div>
+
+        <div id="cardDeck" class="card-deck" aria-label="答案牌堆"></div>
+        <p id="statusText" class="status-text">按“摊开牌阵”或用手从左向右扫过屏幕。</p>
+      </section>
+
+      <section class="controls" aria-label="备用操作按钮">
+        <button id="spreadBtn" class="btn btn-secondary">摊开牌阵</button>
+        <button id="drawBtn" class="btn btn-secondary" disabled>抽一张牌</button>
+        <button id="resetBtn" class="btn btn-text">重置</button>
+      </section>
+
+      <div id="cooldownBar" class="cooldown-bar" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="./js/answers.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
